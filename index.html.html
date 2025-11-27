@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Questionnaire sur le harcèlement — Multilingue</title>
+  <style>
+    :root{--bg:#f7f9fb;--card:#ffffff;--accent:#2b7cff;--danger:#e85d5d;--muted:#6b7280}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;margin:0;background:var(--bg);color:#111}
+    .wrap{max-width:900px;margin:32px auto;padding:20px}
+    .card{background:var(--card);border-radius:12px;box-shadow:0 6px 18px rgba(12,20,40,0.06);padding:22px}
+    h1{margin:0 0 8px;font-size:1.5rem}
+    p.lead{color:var(--muted);margin-top:0}
+    fieldset{border:0;margin:18px 0;padding:0}
+    legend{font-weight:700;margin-bottom:8px}
+    .options{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+    label.option{display:flex;align-items:center;padding:10px;border-radius:8px;border:1px solid #eee;cursor:pointer}
+    label.option input{margin-right:10px}
+    .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    button{background:var(--accent);color:white;border:0;padding:10px 14px;border-radius:8px;cursor:pointer}
+    button.ghost{background:transparent;color:var(--accent);border:1px solid #e6eefc}
+    .result{margin-top:16px;padding:12px;border-radius:8px}
+    .correct{background:#ecf9ef;color:#05612a}
+    .incorrect{background:#fff3f3;color:var(--danger)}
+    .explain{font-size:0.95rem;color:var(--muted);margin-top:6px}
+    .question{margin-bottom:10px}
+    .small{font-size:0.9rem;color:var(--muted)}
+    .hidden{display:none}
+    @media (max-width:520px){.options{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+
+  <div style="position:fixed; top:20px; right:20px; z-index:999;">
+    <select id="languageSelector" style="padding:8px; border-radius:8px;">
+      <option value="fr">🇫🇷 Français</option>
+      <option value="en">🇬🇧 English</option>
+      <option value="es">🇪🇸 Español</option>
+    </select>
+  </div>
+
+  <div class="wrap">
+    <div class="card" id="app">
+      <h1 data-translate="title_info">Information sur le Harcèlement</h1>
+
+      <div class="intro" style="margin:16px 0; padding:16px; background:#eef4ff; border-radius:10px; border:1px solid #d4e3ff;">
+        <h2 data-translate="info_understand" style="margin-top:0;">Comprendre le harcèlement</h2>
+        <p data-translate="intro_text">Le harcèlement correspond à des violences **répétées** envers une personne : insultes, moqueries, coups, exclusions, menaces, abus sur Internet…</p>
+        
+        <h3 data-translate="types_title">Les différents types de harcèlement</h3>
+        <ul>
+          <li><strong data-translate="type_sexual_title">Harcèlement sexuel</strong> : <span data-translate="type_sexual_text">comportements imposés à caractère sexuel (gestes, remarques obscènes, propositions non désirées, contacts inappropriés).</span></li>
+          <li><strong data-translate="type_cyber_title">Cyberharcèlement</strong> : <span data-translate="type_cyber_text">insultes, menaces, rumeurs, usurpation d’identité ou diffusion d’images privées via Internet.</span></li>
+          <li><strong data-translate="type_moral_title">Harcèlement moral / psychologique</strong> : <span data-translate="type_moral_text">critiques, humiliations, isolement, chantage, pressions répétées.</span></li>
+          <li><strong data-translate="type_physical_title">Harcèlement physique</strong> : <span data-translate="type_physical_text">coups, bousculades, agressions, destruction d’objets personnels.</span></li>
+          <li><strong data-translate="type_street_title">Harcèlement de rue</strong> : <span data-translate="type_street_text">sifflements, insultes, remarques insistantes, gestes obscènes, suivis non désirés.</span></li>
+          <li><strong data-translate="type_school_title">Harcèlement scolaire</strong> : <span data-translate="type_school_text">insultes, moqueries, coups, exclusions, vol d’affaires, rumeurs entre élèves.</span></li>
+          <li><strong data-translate="type_couple_title">Harcèlement dans le couple</strong> : <span data-translate="type_couple_text">contrôles, insultes, menaces, surveillance, violences psychologiques ou physiques d’un partenaire.</span></li>
+        </ul>
+        
+        <h3 data-translate="consequences_title">Conséquences pour la victime</h3>
+        <ul>
+          <li data-translate="consequence_1">Problèmes de santé physique (maux de tête, ventre, troubles du sommeil).</li>
+          <li data-translate="consequence_2">Souffrance psychologique (dépression, anxiété, idées d'automutilation ou de suicide).</li>
+          <li data-translate="consequence_3">Difficultés sociales et scolaires/professionnelles (isolement, baisse des résultats, absentéisme).</li>
+          <li data-translate="consequence_4">Perte de l'estime de soi et du sentiment de sécurité.</li>
+        </ul>
+        
+        <h3 data-translate="roles_title">Les rôles dans la situation de harcèlement</h3>
+        <ul>
+          <li data-translate="role_victim">**Victime :** La personne qui subit les violences répétées.</li>
+          <li data-translate="role_aggressor">**Auteur(s) :** La personne ou le groupe qui inflige le harcèlement. C'est elle qui est responsable et punie par la loi.</li>
+          <li data-translate="role_witness">**Témoins :** Ceux qui assistent aux scènes. Leur silence ou leur participation aggrave la situation. Leur intervention ou leur signalement (en parler à un adulte) peut la stopper.</li>
+        </ul>
+
+        <h3 data-translate="legal_title">Cadre légal et sanctions (France)</h3>
+        <p data-translate="legal_text_delit">Le harcèlement (y compris scolaire et moral) est un **délit pénal** puni par le Code pénal français (notamment l'article 222-33-2-3 pour le harcèlement scolaire, ou 222-33-2 pour le harcèlement moral).</p>
+        <p data-translate="legal_text_penalties">L'auteur encourt jusqu'à **3 ans d'emprisonnement** et **45 000 € d'amende** selon les circonstances aggravantes.</p>
+        <p data-translate="legal_text_suicide">Si le harcèlement a conduit la victime à se suicider ou à tenter de se suicider, la peine maximale est portée à **10 ans de prison et 150 000 € d'amende**.</p>
+        <p data-translate="legal_text_protection">Toute personne qui signale de bonne foi des faits de harcèlement est **protégée** et ne peut pas être sanctionnée.</p>
+
+
+        <h3 data-translate="stats_title">Quelques chiffres en France</h3>
+        <ul>
+          <li data-translate="stat_1">Environ **700 000 élèves** sont victimes de harcèlement scolaire chaque année.</li>
+          <li data-translate="stat_2">1 jeune sur 10 déclare avoir déjà été victime de **cyberharcèlement**.</li>
+          <li data-translate="stat_3">80% des victimes n’osent pas en parler immédiatement.</li>
+          <li data-translate="stat_4">Le numéro national unique contre le harcèlement est le **3018**.</li>
+        </ul>
+        <p><strong data-translate="obj_title">Objectif :</strong> <span data-translate="obj_text">comprendre ce qu’est le harcèlement pour mieux le repérer, agir et protéger les victimes.</span></p>
+      </div>
+
+      <h1 data-translate="title_quiz">Questionnaire sur le harcèlement</h1>
+      <p class="lead" data-translate="lead">Réponds aux questions puis clique sur <strong data-translate="submit_label">Soumettre</strong> pour voir les réponses corrigées et ton score.</p>
+
+      <form id="quizForm">
+        <fieldset>
+          <legend data-translate="legend_1">1. Compréhension générale</legend>
+
+          <div class="question">
+            <label class="small" data-translate="q1_label">1. Selon toi, qu’est-ce que le harcèlement ?</label>
+            <div class="options">
+              <label class="option"><input type="radio" name="q1" value="a"><span data-translate="q1_a">a) Un simple conflit</span></label>
+              <label class="option"><input type="radio" name="q1" value="b"><span data-translate="q1_b">b) Une situation répétée où une personne fait subir des violences à une autre</span></label>
+              <label class="option"><input type="radio" name="q1" value="c"><span data-translate="q1_c">c) Une blague entre amis</span></label>
+            </div>
+          </div>
+
+          <div class="question">
+            <label class="small" data-translate="q2_label">2. Le harcèlement peut être :</label>
+            <div class="options">
+              <label class="option"><input type="checkbox" name="q2" value="physique"><span data-translate="q2_physique">Physique</span></label>
+              <label class="option"><input type="checkbox" name="q2" value="verbal"><span data-translate="q2_verbal">Verbal</span></label>
+              <label class="option"><input type="checkbox" name="q2" value="moral"><span data-translate="q2_moral">Moral (psychologique)</span></label>
+              <label class="option"><input type="checkbox" name="q2" value="enligne"><span data-translate="q2_enligne">En ligne (cyberharcèlement)</span></label>
+            </div>
+          </div>
+
+          <div class="question">
+            <label class="small" data-translate="q3_label">3. Le harcèlement nécessite-t-il d’être répété dans le temps ?</label>
+            <div class="options">
+              <label class="option"><input type="checkbox" name="q3" value="oui"><span data-translate="q3_oui">Oui</span></label>
+              <label class="option"><input type="checkbox" name="q3" value="non"><span data-translate="q3_non">Non</span></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend data-translate="legend_2">2. Identifier le harcèlement</legend>
+
+          <div class="question">
+            <label class="small" data-translate="q4_label">4. Parmi ces situations, lesquelles sont du harcèlement ? (plusieurs choix)</label>
+            <div class="options">
+              <label class="option"><input type="checkbox" name="q4" value="a"><span data-translate="q4_a">Se moquer tous les jours d’un camarade</span></label>
+              <label class="option"><input type="checkbox" name="q4" value="b"><span data-translate="q4_b">Diffuser une rumeur pour nuire à quelqu’un</span></label>
+              <label class="option"><input type="checkbox" name="q4" value="c"><span data-translate="q4_c">Insulter une personne en ligne</span></label>
+              <label class="option"><input type="checkbox" name="q4" value="d"><span data-translate="q4_d">Se disputer une fois avec un ami</span></label>
+              <label class="option"><input type="checkbox" name="q4" value="e"><span data-translate="q4_e">Ignorer volontairement quelqu’un pour l’exclure</span></label>
+            </div>
+          </div>
+
+          <div class="question">
+            <label class="small" data-translate="q5_label">5. Le cyberharcèlement peut avoir lieu :</label>
+            <div class="options">
+              <label class="option"><input type="checkbox" name="q5" value="a"><span data-translate="q5_a">Sur les réseaux sociaux</span></label>
+              <label class="option"><input type="checkbox" name="q5" value="b"><span data-translate="q5_b">Par SMS</span></label>
+              <label class="option"><input type="checkbox" name="q5" value="c"><span data-translate="q5_c">Dans les jeux vidéo</span></label>
+              <label class="option"><input type="checkbox" name="q5" value="d"><span data-translate="q5_d">Toutes les réponses ci-dessus</span></label>
+            </div>
+          </div>
+
+        </fieldset>
+
+        <fieldset>
+          <legend data-translate="legend_3">3. Ressenti et conséquences</legend>
+
+          <div class="question">
+            <label class="small" data-translate="q6_label">6. Comment une victime de harcèlement peut-elle se sentir ? (plusieurs choix)</label>
+            <div class="options">
+              <label class="option"><input type="checkbox" name="q6" value="triste"><span data-translate="q6_triste">Triste</span></label>
+              <label class="option"><input type="checkbox" name="q6" value="anxieuse"><span data-translate="q6_anxieuse">Anxieuse</span></label>
+              <label class="option"><input type="checkbox" name="q6" value="seule"><span data-translate="q6_seule">Seule</span></label>
+              <label class="option"><input type="checkbox" name="q6" value="peuree"><span data-translate="q6_peuree">Apeurée</span></label>
+              <label class="option"><input type="checkbox" name="q6" value="confiance"><span data-translate="q6_confiance">En confiance</span></label>
+              <label class="option"><input type="checkbox" name="q6" value="demotivee"><span data-translate="q6_demotivee">Démotivée</span></label>
+            </div>
+          </div>
+
+          <div class="question">
+            <label class="small" data-translate="q7_label">7. Le harcèlement peut avoir des conséquences sur :</label>
+            <div class="options">
+              <label class="option"><input type="checkbox" name="q7" value="santementale"><span data-translate="q7_santementale">La santé mentale</span></label>
+              <label class="option"><input type="checkbox" name="q7" value="scolarite"><span data-translate="q7_scolarite">Les résultats scolaires / la motivation</span></label>
+              <label class="option"><input type="checkbox" name="q7" value="relations"><span data-translate="q7_relations">Les relations sociales</span></label>
+              <label class="option"><input type="checkbox" name="q7" value="confianceensoi"><span data-translate="q7_confiance">La confiance en soi</span></label>
+              <label class="option"><input type="checkbox" name="q7" value="toutes"><span data-translate="q7_toutes">Toutes les réponses ci-dessus</span></label>
+            </div>
+          </div>
+
+        </fieldset>
+
+        <fieldset>
+          <legend data-translate="legend_4">4. Réagir au harcèlement</legend>
+
+          <div class="question">
+            <label class="small" data-translate="q8_label">8. Si tu es témoin d’un harcèlement, que devrais-tu faire ?</label>
+            <div class="options">
+              <label class="option"><input type="checkbox" name="q8" value="rien"><span data-translate="q8_rien">Ne rien faire, ce n’est pas ton problème</span></label>
+              <label class="option"><input type="checkbox" name="q8" value="adulte"><span data-translate="q8_adulte">En parler à un adulte de confiance</span></label>
+              <label class="option"><input type="checkbox" name="q8" value="soutenir"><span data-translate="q8_soutenir">Soutenir la victime</span></label>
+              <label class="option"><input type="checkbox" name="q8" value="filmer"><span data-translate="q8_film">Filmer pour partager sur les réseaux</span></label>
+              <label class="option"><input type="checkbox" name="q8" value="aider"><span data-translate="q8_aider">Aider la personne à s’éloigner</span></label>
+            </div>
+          </div>
+
+          <div class="question">
+            <label class="small" data-translate="q9_label">9. Vers qui peut-on se tourner pour demander de l’aide ?</label>
+            <div class="options">
+              <label class="option"><input type="checkbox" name="q9" value="parents"><span data-translate="q9_parents">Les parents</span></label>
+              <label class="option"><input type="checkbox" name="q9" value="profs"><span data-translate="q9_profs">Les enseignants</span></label>
+              <label class="option"><input type="checkbox" name="q9" value="amis"><span data-translate="q9_amis">Les amis</span></label>
+              <label class="option"><input type="checkbox" name="q9" value="3018"><span data-translate="q9_3018">Le 3018</span></label>
+              <label class="option"><input type="checkbox" name="q9" value="psychologue"><span data-translate="q9_psy">Un psychologue scolaire</span></label>
+            </div>
+          </div>
+
+        </fieldset>
+
+        <fieldset>
+          <legend data-translate="legend_5">5. Réflexion personnelle (questions ouvertes)</legend>
+          <label class="small" data-translate="q10_label">10. As-tu déjà été témoin d’une situation de harcèlement ? Comment as-tu réagi ?</label>
+          <textarea name="q10" rows="3" style="width:100%;margin-top:8px;padding:8px;border-radius:8px;border:1px solid #e8eef8"></textarea>
+
+          <label class="small" data-translate="q11_label" style="margin-top:8px;display:block">11. Que pourrais-tu faire pour améliorer le climat dans ton école / ton groupe ?</label>
+          <textarea name="q11" rows="2" style="width:100%;margin-top:8px;padding:8px;border-radius:8px;border:1px solid #e8eef8"></textarea>
+
+          <label class="small" data-translate="q12_label" style="margin-top:8px;display:block">12. Pourquoi est-il important d’agir contre le harcèlement ?</label>
+          <textarea name="q12" rows="2" style="width:100%;margin-top:8px;padding:8px;border-radius:8px;border:1px solid #e8eef8"></textarea>
+        </fieldset>
+
+        <div class="actions">
+          <button type="button" id="submitBtn" data-translate="submit_label">Soumettre</button>
+          <button type="button" id="resetBtn" class="ghost" data-translate="reset_label">Réinitialiser</button>
+          <button type="button" id="printBtn" class="ghost" data-translate="print_label">Imprimer</button>
+        </div>
+
+      </form>
+
+      <div id="feedback" class="hidden"></div>
+
+    </div>
+  </div>
+
+  <script>
+    // --- Traductions complètes (FR / EN / ES) ---
+    const translations = {
+      fr: {
+        // titres & info
+        title_info: "Information sur le Harcèlement",
+        info_understand: "Comprendre le harcèlement",
+        intro_text: "Le harcèlement correspond à des violences **répétées** envers une personne : insultes, moqueries, coups, exclusions, menaces, abus sur Internet…",
+        types_title: "Les différents types de harcèlement",
+        type_sexual_title: "Harcèlement sexuel",
+        type_sexual_text: "comportements imposés à caractère sexuel (gestes, remarques obscènes, propositions non désirées, contacts inappropriés).",
+        type_cyber_title: "Cyberharcèlement",
+        type_cyber_text: "insultes, menaces, rumeurs, usurpation d’identité ou diffusion d’images privées via Internet.",
+        type_moral_title: "Harcèlement moral / psychologique",
+        type_moral_text: "critiques, humiliations, isolement, chantage, pressions répétées.",
+        type_physical_title: "Harcèlement physique",
+        type_physical_text: "coups, bousculades, agressions, destruction d’objets personnels.",
+        type_street_title: "Harcèlement de rue",
+        type_street_text: "sifflements, insultes, remarques insistantes, gestes obscènes, suivis non désirés.",
+        type_school_title: "Harcèlement scolaire",
+        type_school_text: "insultes, moqueries, coups, exclusions, vol d’affaires, rumeurs entre élèves.",
+        type_couple_title: "Harcèlement dans le couple",
+        type_couple_text: "contrôles, insultes, menaces, surveillance, violences psychologiques ou physiques d’un partenaire.",
+        
+        // NOUVELLES INFORMATIONS (CONSÉQUENCES ET RÔLES)
+        consequences_title: "Conséquences pour la victime",
+        consequence_1: "Problèmes de santé physique (maux de tête, ventre, troubles du sommeil).",
+        consequence_2: "Souffrance psychologique (dépression, anxiété, idées d'automutilation ou de suicide).",
+        consequence_3: "Difficultés sociales et scolaires/professionnelles (isolement, baisse des résultats, absentéisme).",
+        consequence_4: "Perte de l'estime de soi et du sentiment de sécurité.",
+        roles_title: "Les rôles dans la situation de harcèlement",
+        role_victim: "Victime : La personne qui subit les violences répétées.",
+        role_aggressor: "Auteur(s) : La personne ou le groupe qui inflige le harcèlement. C'est elle qui est responsable et punie par la loi.",
+        role_witness: "Témoins : Ceux qui assistent aux scènes. Leur silence ou leur participation aggrave la situation. Leur intervention ou leur signalement (en parler à un adulte) peut la stopper.",
+        
+        legal_title: "Cadre légal et sanctions (France)",
+        legal_text_delit: "Le harcèlement (y compris scolaire et moral) est un délit pénal puni par le Code pénal français (notamment l'article 222-33-2-3 pour le harcèlement scolaire, ou 222-33-2 pour le harcèlement moral).",
+        legal_text_penalties: "L'auteur encourt jusqu'à 3 ans d'emprisonnement et 45 000 € d'amende selon les circonstances aggravantes.",
+        legal_text_suicide: "Si le harcèlement a conduit la victime à se suicider ou à tenter de se suicider, la peine maximale est portée à 10 ans de prison et 150 000 € d'amende.",
+        legal_text_protection: "Toute personne qui signale de bonne foi des faits de harcèlement est protégée et ne peut pas être sanctionnée.",
+
+        // stats
+        stats_title: "Quelques chiffres en France",
+        stat_1: "Environ 700 000 élèves sont victimes de harcèlement scolaire chaque année.",
+        stat_2: "1 jeune sur 10 déclare avoir déjà été victime de cyberharcèlement.",
+        stat_3: "80% des victimes n’osent pas en parler immédiatement.",
+        stat_4: "Le numéro national unique contre le harcèlement est le 3018.",
+        obj_title: "Objectif :",
+        obj_text: "comprendre ce qu’est le harcèlement pour mieux le repérer, agir et protéger les victimes.",
+
+        // quiz
+        title_quiz: "Questionnaire sur le harcèlement",
+        lead: "Réponds aux questions puis clique sur <strong>Soumettre</strong> pour voir les réponses corrigées et ton score.",
+        legend_1: "1. Compréhension générale",
+        q1_label: "1. Selon toi, qu’est-ce que le harcèlement ?",
+        q1_a: "a) Un simple conflit",
+        q1_b: "b) Une situation répétée où une personne fait subir des violences à une autre",
+        q1_c: "c) Une blague entre amis",
+        q2_label: "2. Le harcèlement peut être :",
+        q2_physique: "Physique",
+        q2_verbal: "Verbal",
+        q2_moral: "Moral (psychologique)",
+        q2_enligne: "En ligne (cyberharcèlement)",
+        q3_label: "3. Le harcèlement nécessite-t-il d’être répété dans le temps ?",
+        q3_oui: "Oui",
+        q3_non: "Non",
+        legend_2: "2. Identifier le harcèlement",
+        q4_label: "4. Parmi ces situations, lesquelles sont du harcèlement ? (plusieurs choix)",
+        q4_a: "Se moquer tous les jours d’un camarade",
+        q4_b: "Diffuser une rumeur pour nuire à quelqu’un",
+        q4_c: "Insulter une personne en ligne",
+        q4_d: "Se disputer une fois avec un ami",
+        q4_e: "Ignorer volontairement quelqu’un pour l’exclure",
+        q5_label: "5. Le cyberharcèlement peut avoir lieu :",
+        q5_a: "Sur les réseaux sociaux",
+        q5_b: "Par SMS",
+        q5_c: "Dans les jeux vidéo",
+        q5_d: "Toutes les réponses ci-dessus",
+        legend_3: "3. Ressenti et conséquences",
+        q6_label: "6. Comment une victime de harcèlement peut-elle se sentir ? (plusieurs choix)",
+        q6_triste: "Triste",
+        q6_anxieuse: "Anxieuse",
+        q6_seule: "Seule",
+        q6_peuree: "Apeurée",
+        q6_confiance: "En confiance",
+        q6_demotivee: "Démotivée",
+        q7_label: "7. Le harcèlement peut avoir des conséquences sur :",
+        q7_santementale: "La santé mentale",
+        q7_scolarite: "Les résultats scolaires / la motivation",
+        q7_relations: "Les relations sociales",
+        q7_confiance: "La confiance en soi",
+        q7_toutes: "Toutes les réponses ci-dessus",
+        legend_4: "4. Réagir au harcèlement",
+        q8_label: "8. Si tu es témoin d’un harcèlement, que devrais-tu faire ?",
+        q8_rien: "Ne rien faire, ce n’est pas ton problème",
+        q8_adulte: "En parler à un adulte de confiance",
+        q8_soutenir: "Soutenir la victime",
+        q8_film: "Filmer pour partager sur les réseaux",
+        q8_aider: "Aider la personne à s’éloigner",
+        q9_label: "9. Vers qui peut-on se tourner pour demander de l’aide ?",
+        q9_parents: "Les parents",
+        q9_profs: "Les enseignants",
+        q9_amis: "Les amis",
+        q9_3018: "Le 3018",
+        q9_psy: "Un psychologue scolaire",
+        legend_5: "5. Réflexion personnelle (questions ouvertes)",
+        q10_label: "10. As-tu déjà été témoin d’une situation de harcèlement ? Comment as-tu réagi ?",
+        q11_label: "11. Que pourrais-tu faire pour améliorer le climat dans ton école / ton groupe ?",
+        q12_label: "12. Pourquoi est-il important d’agir contre le harcèlement ?",
+
+        // boutons
+        submit_label: "Soumettre",
+        reset_label: "Réinitialiser",
+        print_label: "Imprimer",
+
+        // feedback / corrections
+        feedback_correct: "Réponse correcte.",
+        feedback_incorrect_prefix: "La bonne réponse est : ",
+        feedback_q2: "Bonne réponse — toutes les options proposées sont des formes de harcèlement.",
+        feedback_q3: "Oui, le harcèlement implique souvent des comportements répétés.",
+        feedback_q4: "Correct — toutes sauf la dispute ponctuelle correspondent au harcèlement.",
+        feedback_q5: "Correct — il peut avoir lieu sur tous ces supports.",
+        feedback_q6: "Correct — une victime peut ressentir tristesse, anxiété, isolement, peur, démotivation.",
+        feedback_q6_expected: "Réponses attendues : Triste, Anxieuse, Seule, Apeurée, Démotivée (pas \"En confiance\").",
+        feedback_q7: "Correct — le harcèlement peut affecter la santé mentale, les résultats scolaires, les relations et la confiance en soi.",
+        feedback_q8_ok: "Bonne attitude : parler à un adulte, soutenir la victime, aider la personne à s’éloigner.",
+        feedback_q8_bad: "Ce qu’il faut faire : en parler à un adulte, soutenir la victime, aider la personne à s’éloigner (ne pas filmer ni rester passif).",
+        feedback_q9: "Correct — parents, enseignants, amis, 3018 et psychologue scolaire sont des ressources utiles.",
+        score_prefix: "Score : ",
+        open_note: "Les questions 10 à 12 sont ouvertes et ne sont pas notées automatiquement."
+      },
+
+      en: {
+        // ... (existing English translations) ...
+        title_info: "Information About Bullying",
+        info_understand: "Understanding Bullying",
+        intro_text: "Bullying involves repeated violence against a person: insults, mockery, hits, exclusion, threats, or online abuse…",
+        types_title: "Different Types of Bullying",
+        type_sexual_title: "Sexual harassment",
+        type_sexual_text: "behaviors of a sexual nature imposed on someone (gestures, obscene remarks, unwanted advances, inappropriate contact).",
+        type_cyber_title: "Cyberbullying",
+        type_cyber_text: "insults, threats, rumors, identity theft or sharing private images online.",
+        type_moral_title: "Moral / Psychological harassment",
+        type_moral_text: "criticism, humiliation, isolation, blackmail, repeated pressure.",
+        type_physical_title: "Physical harassment",
+        type_physical_text: "hits, shoving, assaults, destruction of personal belongings.",
+        type_street_title: "Street harassment",
+        type_street_text: "whistles, insults, persistent remarks, obscene gestures, unwanted following.",
+        type_school_title: "School bullying",
+        type_school_text: "insults, mockery, hits, exclusion, theft of belongings, rumors among students.",
+        type_couple_title: "Intimate partner harassment",
+        type_couple_text: "control, insults, threats, surveillance, psychological or physical violence by a partner.",
+        
+        // NEW ADDED INFORMATION (CONSEQUENCES AND ROLES)
+        consequences_title: "Consequences for the Victim",
+        consequence_1: "Physical health problems (headaches, stomach aches, sleep disorders).",
+        consequence_2: "Psychological suffering (depression, anxiety, self-harm or suicidal thoughts).",
+        consequence_3: "Social and academic/professional difficulties (isolation, drop in grades, absenteeism).",
+        consequence_4: "Loss of self-esteem and sense of security.",
+        roles_title: "Roles in Bullying",
+        role_victim: "Victim: The person who suffers repeated violence.",
+        role_aggressor: "Perpetrator(s): The person or group inflicting the harassment. They are responsible and punished by law.",
+        role_witness: "Witnesses: Those who observe the events. Their silence or participation worsens the situation. Their intervention or reporting (telling an adult) can stop it.",
+
+        // NEW ADDED INFORMATION (LEGAL)
+        legal_title: "Legal Framework and Sanctions (France)",
+        legal_text_delit: "Harassment (including school and moral harassment) is a criminal offense punished by the French Penal Code (notably Article 222-33-2-3 for school bullying, or 222-33-2 for moral harassment).",
+        legal_text_penalties: "The perpetrator faces up to 3 years of imprisonment and a €45,000 fine depending on aggravating circumstances.",
+        legal_text_suicide: "If the harassment led the victim to commit or attempt suicide, the maximum penalty is increased to 10 years in prison and a €150,000 fine.",
+        legal_text_protection: "Anyone who reports facts of harassment in good faith is protected and cannot be sanctioned.",
+        
+        // stats
+        stats_title: "Some figures in France",
+        stat_1: "Around 700,000 students are victims of school bullying each year.",
+        stat_2: "1 in 10 young people report having been victims of cyberbullying.",
+        stat_3: "80% of victims do not dare to speak about it immediately.",
+        stat_4: "The national cyberbullying hotline is 3018.",
+        obj_title: "Goal:",
+        obj_text: "understand what bullying is to better detect it, act, and protect victims.",
+
+        // quiz
+        title_quiz: "Bullying Questionnaire",
+        lead: "Answer the questions and click **Submit** to see corrections and your score.",
+        legend_1: "1. General understanding",
+        q1_label: "1. In your opinion, what is bullying?",
+        q1_a: "a) A simple conflict",
+        q1_b: "b) A repeated situation where one person subjects another to violence",
+        q1_c: "c) A joke among friends",
+        q2_label: "2. Bullying can be:",
+        q2_physique: "Physical",
+        q2_verbal: "Verbal",
+        q2_moral: "Moral (psychological)",
+        q2_enligne: "Online (cyberbullying)",
+        q3_label: "3. Does bullying need to be repeated over time?",
+        q3_oui: "Yes",
+        q3_non: "No",
+        legend_2: "2. Identifying bullying",
+        q4_label: "4. Which of these situations are bullying? (multiple choices)",
+        q4_a: "Mocking a classmate every day",
+        q4_b: "Spreading a rumor to harm someone",
+        q4_c: "Insulting someone online",
+        q4_d: "Arguing once with a friend",
+        q4_e: "Deliberately ignoring someone to exclude them",
+        q5_label: "5. Cyberbullying can take place:",
+        q5_a: "On social networks",
+        q5_b: "By SMS",
+        q5_c: "In video games",
+        q5_d: "All of the above",
+        legend_3: "3. Feelings and consequences",
+        q6_label: "6. How might a victim of bullying feel? (multiple choices)",
+        q6_triste: "Sad",
+        q6_anxieuse: "Anxious",
+        q6_seule: "Lonely",
+        q6_peuree: "Scared",
+        q6_confiance: "Confident",
+        q6_demotivee: "Demotivated",
+        q7_label: "7. Bullying can affect:",
+        q7_santementale: "Mental health",
+        q7_scolarite: "School results / motivation",
+        q7_relations: "Social relationships",
+        q7_confiance: "Self-confidence",
+        q7_toutes: "All of the above",
+        legend_4: "4. Responding to bullying",
+        q8_label: "8. If you witness bullying, what should you do?",
+        q8_rien: "Do nothing, it's not your problem",
+        q8_adulte: "Tell a trusted adult",
+        q8_soutenir: "Support the victim",
+        q8_film: "Film it to share on social media",
+        q8_aider: "Help the person move away",
+        q9_label: "9. Who can you turn to for help?",
+        q9_parents: "Parents",
+        q9_profs: "Teachers",
+        q9_amis: "Friends",
+        q9_3018: "3018 (hotline)",
+        q9_psy: "A school counselor/psychologist",
+        legend_5: "5. Personal reflection (open questions)",
+        q10_label: "10. Have you ever witnessed bullying? How did you react?",
+        q11_label: "11. What could you do to improve the climate at your school / group?",
+        q12_label: "12. Why is it important to act against bullying?",
+
+        submit_label: "Submit",
+        reset_label: "Reset",
+        print_label: "Print",
+
+        feedback_correct: "Correct answer.",
+        feedback_incorrect_prefix: "The correct answer is: ",
+        feedback_q2: "Good — all proposed options are forms of bullying.",
+        feedback_q3: "Yes, bullying often involves repeated behaviors.",
+        feedback_q4: "Correct — all except the one-time argument are bullying.",
+        feedback_q5: "Correct — it can happen on all these platforms.",
+        feedback_q6: "Correct — a victim can feel sadness, anxiety, isolation, fear, demotivation.",
+        feedback_q6_expected: "Expected answers: Sad, Anxious, Lonely, Scared, Demotivated (not 'Confident').",
+        feedback_q7: "Correct — bullying can affect mental health, school results, relationships and self-confidence.",
+        feedback_q8_ok: "Good attitude: tell an adult, support the victim, help the person move away.",
+        feedback_q8_bad: "What to do: tell an adult, support the victim, help the person move away (do not film or stay passive).",
+        feedback_q9: "Correct — parents, teachers, friends, 3018 and a school counselor are useful resources.",
+        score_prefix: "Score: ",
+        open_note: "Questions 10 to 12 are open and are not graded automatically."
+      },
+
+      es: {
+        // ... (existing Spanish translations) ...
+        title_info: "Información sobre el Acoso",
+        info_understand: "Comprender el acoso",
+        intro_text: "El acoso implica violencias repetidas hacia una persona: insultos, burlas, golpes, exclusión, amenazas o abusos en Internet…",
+        types_title: "Tipos de acoso",
+        type_sexual_title: "Acoso sexual",
+        type_sexual_text: "comportamientos de carácter sexual impuestos a alguien (gestos, comentarios obscenos, propuestas no deseadas, contactos inapropiados).",
+        type_cyber_title: "Ciberacoso",
+        type_cyber_text: "insultos, amenazas, rumores, suplantación de identidad o difusión de imágenes privadas en Internet.",
+        type_moral_title: "Acoso moral / psicológico",
+        type_moral_text: "críticas, humillaciones, aislamiento, chantaje, presiones repetidas.",
+        type_physical_title: "Acoso físico",
+        type_physical_text: "golpes, empujones, agresiones, destrucción de pertenencias personales.",
+        type_street_title: "Acoso callejero",
+        type_street_text: "silbidos, insultos, comentarios persistentes, gestos obscenos, seguimiento no deseado.",
+        type_school_title: "Acoso escolar",
+        type_school_text: "insultos, burlas, golpes, exclusión, robo de pertenencias, rumores entre alumnos.",
+        type_couple_title: "Acoso en la pareja",
+        type_couple_text: "controles, insultos, amenazas, vigilancia, violencias psicológicas o físicas de una pareja.",
+        
+        // NUEVA INFORMACIÓN (CONSECUENCIAS Y ROLES)
+        consequences_title: "Consecuencias para la víctima",
+        consequence_1: "Problemas de salud física (dolores de cabeza, estómago, trastornos del sueño).",
+        consequence_2: "Sufrimiento psicológico (depresión, ansiedad, ideas de autolesión o suicidio).",
+        consequence_3: "Dificultades sociales y académicas/profesionales (aislamiento, bajada de notas, absentismo).",
+        consequence_4: "Pérdida de la autoestima y del sentido de seguridad.",
+        roles_title: "Los roles en la situación de acoso",
+        role_victim: "Víctima: La persona que sufre la violencia repetida.",
+        role_aggressor: "Autor(es): La persona o el grupo que inflige el acoso. Es responsable y castigado por la ley.",
+        role_witness: "Testigos: Quienes presencian los hechos. Su silencio o participación empeora la situación. Su intervención o denuncia (hablar con un adulto) puede detenerlo.",
+
+        // NUEVA INFORMACIÓN (LEGAL)
+        legal_title: "Marco legal y sanciones (Francia)",
+        legal_text_delit: "El acoso (incluido el escolar y moral) es un **delito penal** castigado por el Código Penal francés (en particular el artículo 222-33-2-3 para el acoso escolar, o 222-33-2 para el acoso moral).",
+        legal_text_penalties: "El autor se enfrenta hasta a 3 años de prisión y 45.000 € de multa según las circunstancias agravantes.",
+        legal_text_suicide: "Si el acoso llevó a la víctima a cometer o intentar suicidarse, la pena máxima se eleva a 10 años de prisión y 150.000 € de multa.",
+        legal_text_protection: "Cualquier persona que denuncie hechos de acoso de buena fe está protegida y no puede ser sancionada.",
+        
+        // stats
+        stats_title: "Algunas cifras en Francia",
+        stat_1: "Alrededor de 700.000 estudiantes son víctimas de acoso escolar cada año.",
+        stat_2: "1 de cada 10 jóvenes declara haber sido víctima de **ciberacoso**.",
+        stat_3: "El 80% de las víctimas no se atreven a hablar de ello de inmediato.",
+        stat_4: "La línea nacional única contra el acoso es el 3018.",
+        obj_title: "Objetivo:",
+        obj_text: "comprender qué es el acoso para detectarlo mejor, actuar y proteger a las víctimas.",
+        
+        // quiz
+        title_quiz: "Cuestionario sobre el acoso",
+        lead: "Responde a las preguntas y haz clic en <strong>Enviar</strong> para ver las correcciones y tu puntuación.",
+        legend_1: "1. Comprensión general",
+        q1_label: "1. En tu opinión, ¿qué es el acoso?",
+        q1_a: "a) Un simple conflicto",
+        q1_b: "b) Una situación repetida en la que una persona somete a otra a violencia",
+        q1_c: "c) Una broma entre amigos",
+        q2_label: "2. El acoso puede ser:",
+        q2_physique: "Físico",
+        q2_verbal: "Verbal",
+        q2_moral: "Moral (psicológico)",
+        q2_enligne: "En línea (ciberacoso)",
+        q3_label: "3. ¿El acoso debe repetirse en el tiempo?",
+        q3_oui: "Sí",
+        q3_non: "No",
+        legend_2: "2. Identificar el acoso",
+        q4_label: "4. ¿Cuáles de estas situaciones son acoso? (varias opciones)",
+        q4_a: "Burlarse de un compañero todos los días",
+        q4_b: "Difundir un rumor para dañar a alguien",
+        q4_c: "Insultar a una persona en línea",
+        q4_d: "Pelearse una vez con un amigo",
+        q4_e: "Ignorar deliberadamente a alguien para excluirlo",
+        q5_label: "5. El ciberacoso puede tener lugar:",
+        q5_a: "En redes sociales",
+        q5_b: "Por SMS",
+        q5_c: "En videojuegos",
+        q5_d: "Todas las anteriores",
+        legend_3: "3. Sentimientos y consecuencias",
+        q6_label: "6. ¿Cómo puede sentirse una víctima de acoso? (varias opciones)",
+        q6_triste: "Triste",
+        q6_anxieuse: "Ansiosa",
+        q6_seule: "Sola",
+        q6_peuree: "Asustada",
+        q6_confiance: "Con confianza",
+        q6_demotivee: "Desmotivada",
+        q7_label: "7. El acoso puede afectar:",
+        q7_santementale: "La salud mental",
+        q7_scolarite: "Los resultados escolares / la motivación",
+        q7_relations: "Las relaciones sociales",
+        q7_confiance: "La confianza en sí mismo",
+        q7_toutes: "Todas las anteriores",
+        legend_4: "4. Reaccionar ante el acoso",
+        q8_label: "8. Si eres testigo de acoso, ¿qué deberías hacer?",
+        q8_rien: "No hacer nada, no es tu problema",
+        q8_adulte: "Hablar con un adulto de confianza",
+        q8_soutenir: "Apoyar a la víctima",
+        q8_film: "Filmar para compartir en redes sociales",
+        q8_aider: "Ayudar a la persona a alejarse",
+        q9_label: "9. ¿A quién puedes acudir en busca de ayuda?",
+        q9_parents: "Los padres",
+        q9_profs: "Los profesores",
+        q9_amis: "Los amigos",
+        q9_3018: "El 3018 (línea de ayuda)",
+        q9_psy: "Un psicólogo/orientador escolar",
+        legend_5: "5. Reflexión personal (preguntas abiertas)",
+        q10_label: "10. ¿Alguna vez has sido testigo de acoso? ¿Cómo reaccionaste?",
+        q11_label: "11. ¿Qué podrías hacer para mejorar el clima en tu escuela / grupo?",
+        q12_label: "12. ¿Por qué es importante actuar contra el acoso?",
+
+        submit_label: "Enviar",
+        reset_label: "Restablecer",
+        print_label: "Imprimir",
+
+        feedback_correct: "Respuesta correcta.",
+        feedback_incorrect_prefix: "La respuesta correcta es: ",
+        feedback_q2: "Correcto — todas las opciones propuestas son formas de acoso.",
+        feedback_q3: "Sí, el acoso a menudo implica comportamientos repetidos.",
+        feedback_q4: "Correcto — todas excepto la discusión puntual son acoso.",
+        feedback_q5: "Correcto — puede ocurrir en todas estas plataformas.",
+        feedback_q6: "Correcto — una víctima puede sentir tristeza, ansiedad, aislamiento, miedo, desmotivación.",
+        feedback_q6_expected: "Respuestas esperadas: Triste, Ansiosa, Sola, Asustada, Desmotivada (no 'Con confianza').",
+        feedback_q7: "Correcto — el acoso puede afectar la salud mental, los resultados escolares, las relaciones y la confianza en sí mismo.",
+        feedback_q8_ok: "Buena actitud: hablar con un adulto, apoyar a la víctima, ayudar a la persona a alejarse.",
+        feedback_q8_bad: "Lo que hay que hacer: hablar con un adulto, apoyar a la víctima, ayudar a la persona a alejarse (no filmar ni permanecer pasivo).",
+        feedback_q9: "Correcto — padres, profesores, amigos, 3018 y un psicólogo escolar son recursos útiles.",
+        score_prefix: "Puntuación: ",
+        open_note: "Las preguntas 10 a 12 son abiertas y no se califican automáticamente."
+      },
+      // ... (rest of the script) ...
+    };
+    
+    // Reste du code JavaScript (initialisation, changement de langue, etc.)
+    
+    // ... (existing quizAnswers, getAnswers, scoreQuiz, etc. functions) ...
+
+    const quizAnswers = {
+      q1: ['b'],
+      q2: ['physique', 'verbal', 'moral', 'enligne'],
+      q3: ['oui'],
+      q4: ['a', 'b', 'c', 'e'], // d is the only wrong one
+      q5: ['d'],
+      q6: ['triste', 'anxieuse', 'seule', 'peuree', 'demotivee'], // confiance is the only wrong one
+      q7: ['toutes'],
+      q8: ['adulte', 'soutenir', 'aider'], // rien and filmer are wrong
+      q9: ['parents', 'profs', 'amis', '3018', 'psychologue']
+    };
+
+    function getAnswers() {
+      const answers = {};
+      const form = document.getElementById('quizForm');
+      
+      // Handle radio buttons (Q1)
+      const q1Selected = form.querySelector('input[name="q1"]:checked');
+      if (q1Selected) answers.q1 = [q1Selected.value];
+
+      // Handle checkbox questions (Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9)
+      ['q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8', 'q9'].forEach(qName => {
+        const selected = Array.from(form.querySelectorAll(`input[name="${qName}"]:checked`)).map(input => input.value);
+        if (selected.length > 0) answers[qName] = selected;
+      });
+
+      // Handle open text questions (Q10, Q11, Q12)
+      answers.q10 = [form.querySelector('textarea[name="q10"]').value.trim()];
+      answers.q11 = [form.querySelector('textarea[name="q11"]').value.trim()];
+      answers.q12 = [form.querySelector('textarea[name="q12"]').value.trim()];
+      
+      return answers;
+    }
+
+    function scoreQuiz() {
+      const userAnswers = getAnswers();
+      let score = 0;
+      const totalQuestions = 9; // Only scoring closed questions
+      const lang = document.getElementById('languageSelector').value;
+      const t = translations[lang];
+      let feedbackHTML = `<h2 style="color:var(--accent);">${t.score_prefix}${score}/${totalQuestions}</h2>`;
+
+      // Helper to compare two arrays (for multi-select/checkboxes)
+      const arraysEqual = (a, b) => {
+        if (a === b) return true;
+        if (a == null || b == null) return false;
+        if (a.length !== b.length) return false;
+        a.sort();
+        b.sort();
+        for (let i = 0; i < a.length; i++) {
+          if (a[i] !== b[i]) return false;
+        }
+        return true;
+      };
+
+      for (let i = 1; i <= totalQuestions; i++) {
+        const qName = `q${i}`;
+        const correctAnswers = quizAnswers[qName];
+        const userAnswer = userAnswers[qName] || [];
+        const isCorrect = arraysEqual(userAnswer, correctAnswers);
+        
+        let questionText = document.querySelector(`[data-translate="q${i}_label"]`).textContent;
+
+        if (isCorrect) {
+          score++;
+          feedbackHTML += `<div class="result correct"><strong>${i}. ${questionText}</strong><p>${t.feedback_correct}</p></div>`;
+        } else {
+          let correctAnswerText = "";
+          if (qName === 'q1') {
+             // Radio button correction
+             const correctValue = correctAnswers[0];
+             correctAnswerText = t[`q1_${correctValue}`];
+          } else if (qName === 'q2') {
+             correctAnswerText = t.feedback_q2; // Custom feedback
+          } else if (qName === 'q3') {
+             correctAnswerText = t.feedback_q3; // Custom feedback
+          } else if (qName === 'q4') {
+             correctAnswerText = t.feedback_q4; // Custom feedback
+          } else if (qName === 'q5') {
+             correctAnswerText = t.feedback_q5; // Custom feedback
+          } else if (qName === 'q6') {
+             correctAnswerText = t.feedback_q6_expected; // Custom feedback
+          } else if (qName === 'q7') {
+             correctAnswerText = t.feedback_q7; // Custom feedback
+          } else if (qName === 'q8') {
+             correctAnswerText = t.feedback_q8_bad; // Custom feedback
+          } else if (qName === 'q9') {
+             correctAnswerText = t.feedback_q9; // Custom feedback
+          } else {
+            // Default for other checkboxes if not custom handled
+            correctAnswerText = correctAnswers.map(val => document.querySelector(`[name="${qName}"][value="${val}"]`).nextElementSibling.textContent).join(' ; ');
+          }
+          
+          feedbackHTML += `<div class="result incorrect"><strong>${i}. ${questionText}</strong><p>${t.feedback_incorrect_prefix}${correctAnswerText}</p></div>`;
+        }
+      }
+
+      // Update score in the summary
+      const finalScoreHTML = `<h2 style="color:var(--accent);">${t.score_prefix}${score}/${totalQuestions}</h2>`;
+      feedbackHTML = finalScoreHTML + feedbackHTML;
+      
+      // Add note for open questions
+      feedbackHTML += `<p class="result correct" style="margin-top:20px;"><strong>10-12. ${t.open_note}</strong></p>`;
+
+
+      const feedbackDiv = document.getElementById('feedback');
+      feedbackDiv.innerHTML = feedbackHTML;
+      feedbackDiv.classList.remove('hidden');
+      
+      // Scroll to feedback
+      feedbackDiv.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetQuiz() {
+        document.getElementById('quizForm').reset();
+        document.getElementById('feedback').classList.add('hidden');
+    }
+
+    function translatePage(lang) {
+      const t = translations[lang];
+      document.querySelectorAll('[data-translate]').forEach(element => {
+        const key = element.getAttribute('data-translate');
+        if (t[key]) {
+          element.innerHTML = t[key];
+        }
+      });
+      // Update lead with new <strong> content
+      document.querySelector('p.lead').innerHTML = t.lead.replace('<strong>Soumettre</strong>', `<strong data-translate="submit_label">${t.submit_label}</strong>`);
+      document.querySelector('p.lead').innerHTML = document.querySelector('p.lead').innerHTML.replace('<strong>Submit</strong>', `<strong data-translate="submit_label">${t.submit_label}</strong>`);
+      document.querySelector('p.lead').innerHTML = document.querySelector('p.lead').innerHTML.replace('<strong>Enviar</strong>', `<strong data-translate="submit_label">${t.submit_label}</strong>`);
+    }
+
+    // --- Initialisation et Événements ---
+    document.addEventListener('DOMContentLoaded', () => {
+      // Set initial language from selector or default to 'fr'
+      const languageSelector = document.getElementById('languageSelector');
+      const initialLang = languageSelector.value || 'fr';
+      translatePage(initialLang);
+
+      // Event listeners
+      languageSelector.addEventListener('change', (event) => {
+        translatePage(event.target.value);
+      });
+
+      document.getElementById('submitBtn').addEventListener('click', scoreQuiz);
+      document.getElementById('resetBtn').addEventListener('click', resetQuiz);
+      document.getElementById('printBtn').addEventListener('click', () => {
+        window.print();
+      });
+    });
+  </script>
+
+</body>
+</html>
